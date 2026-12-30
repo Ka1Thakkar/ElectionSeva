@@ -1,62 +1,86 @@
 # ElectionSeva
 
-ElectionSeva is a comprehensive platform designed to serve both the Election Commission and voters, enhancing the efficiency of election operations and improving the voting experience.
+A hackathon prototype for planning polling booths and helping voters reach them. It was built for round 2 of a HERE hackathon, on HERE's mapping APIs.
 
-## Features
+## What it does
 
-### For Election Commission:
-- **Real-Time Insights:** Get real-time data from voting stations, helping to monitor and manage the election process effectively.
-- **Recommendation Scores:** Calculate recommendation scores based on critical factors such as emergency services availability and population density.
-- **Resource Optimization:** Receive suggestions for optimal staff and booth numbers at each voting station, ensuring efficient resource allocation.
+**For the Election Commission**
 
-### For Voters:
-- **Station Navigation:** Easily navigate to your assigned voting station with the help of our user-friendly interface.
-- **Real-Time Queue Status:** Stay informed about the current queue status and estimated voting times at your station to plan your visit accordingly.
+- Browse candidate booth locations on a map and add or update booths.
+- See a suitability score for each location. Nearby hospitals, police stations and fire stations raise it; industrial zones and cargo centres lower it.
+- Get suggested numbers of staff, police and booths based on population density.
 
-## Getting Started
+**For voters**
 
-### Prerequisites
-- Node.js
-- MySQL
-- npm or yarn
+- See the assigned booth on a map with a driving route to it.
+- See the queue length and an estimated waiting time.
+- Show a QR code for the visit (a placeholder for now).
 
-### Installation
+## What is simulated
 
-1. **Clone the repository:**
+This is a prototype, not something to run an election on:
+
+- Population density and queue length are random numbers standing in for real data feeds.
+- The commission login is a placeholder, and voter passwords are stored as plain text. Do not deploy it or enter real details.
+
+## Built with
+
+Next.js 14, React 18, Tailwind CSS, Leaflet, Express, MySQL, and the HERE discover, geocoding and routing APIs.
+
+## Run it locally
+
+You need Node.js and MySQL.
+
+1. Clone and install:
+
    ```bash
-   git clone https://github.com/yourusername/ElectionSeva.git
+   git clone https://github.com/Ka1Thakkar/ElectionSeva.git
    cd ElectionSeva
-   ```
-
-2. **Install dependencies:**
-   ```bash
    npm install
    ```
 
-3. **Set up the database:**
-   - Configure your MySQL database with the required tables.
-   - Update the database connection details in the `index.js` file in the server directory.
+2. Create a database called `here_hackathon`. The original schema is not in the repo; this one is worked out from the queries in `server/index.js`:
 
-4. **Run the application:**
+   ```sql
+   CREATE TABLE Polls (
+     boothId INT AUTO_INCREMENT PRIMARY KEY,
+     lat DOUBLE NOT NULL,
+     lng DOUBLE NOT NULL,
+     name VARCHAR(255),
+     category VARCHAR(64),
+     total INT,
+     staff INT,
+     police INT,
+     UNIQUE (lat, lng)
+   );
+
+   CREATE TABLE Users (
+     email VARCHAR(255) PRIMARY KEY,
+     username VARCHAR(255),
+     password VARCHAR(255),
+     voterId VARCHAR(64),
+     address TEXT,
+     boothId INT
+   );
+   ```
+
+3. Put your MySQL user and password in `server/index.js`, then start the API on port 3001:
+
+   ```bash
+   node server/index.js
+   ```
+
+4. In a second terminal, start the app:
+
    ```bash
    npm run dev
    ```
 
-5. **Access the application:**
-   - Open your browser and navigate to `http://localhost:3000` for the voter interface.
-   - Access the Election Commission portal via `http://localhost:3000/election-login`.
+The voter side is at [localhost:3000](http://localhost:3000) and the commission side at [localhost:3000/election-login](http://localhost:3000/election-login).
 
-## Usage
+## Contributors
 
-### Election Commission Portal
-- Monitor live data from all voting stations.
-- Review recommendations for staff and booth allocations.
-- Make data-driven decisions to ensure smooth election operations.
-
-### Voter Interface
-- Check your assigned voting station.
-- View real-time queue status and estimated waiting times.
-- Plan your visit to the voting station efficiently.
+[Roshan-4956](https://github.com/Roshan-4956) and [Ka1Thakkar](https://github.com/Ka1Thakkar).
 
 ## Contact
 
