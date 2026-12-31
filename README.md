@@ -70,7 +70,14 @@ You need Node.js and MySQL.
    node server/index.js
    ```
 
-4. In a second terminal, start the app:
+4. Create `.env.local` with your [HERE](https://www.here.com/developer) keys. The browser uses them directly, so restrict them to your own domain:
+
+   ```bash
+   LOCATION_API=   # HERE key for search and places
+   MAP_API=        # HERE key for map tiles
+   ```
+
+5. In a second terminal, start the app:
 
    ```bash
    npm run dev
