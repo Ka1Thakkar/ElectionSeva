@@ -49,11 +49,11 @@ const Map = ({ coordinates, layer, mode }) => {
 
     const getMarkers = (async () => {
         console.log("inside getSuggestions");
-        // const resHistoricalMonuments = await fetch(`https://discover.search.hereapi.com/v1/discover?in=circle:` + coordinates[0] + `,` + coordinates[1] + `;r=200000&q=hospital&apiKey=XtQVI2v2Gva5boMgpLNShDE55F1dCyxN_vK_PyYhtWk`)
-        const resTouristAttractions = await fetch(`https://discover.search.hereapi.com/v1/discover?in=circle:` + coordinates[0] + `,` + coordinates[1] + `;r=200000&q=city+hall&apiKey=kGazDsQs8YlydHOPeHk7RSPIWhIQ1CIyscHpeqU8LQ4`)
-        const resLandmarkAttractions = await fetch(`https://discover.search.hereapi.com/v1/discover?in=circle:` + coordinates[0] + `,` + coordinates[1] + `;r=2000000&q=civic-community+center&apiKey=kGazDsQs8YlydHOPeHk7RSPIWhIQ1CIyscHpeqU8LQ4`)
-        const resReligiousPlaces = await fetch(`https://discover.search.hereapi.com/v1/discover?in=circle:` + coordinates[0] + `,` + coordinates[1] + `;r=2000000&q=school&apiKey=kGazDsQs8YlydHOPeHk7RSPIWhIQ1CIyscHpeqU8LQ4`)
-        // const resMuseums = await fetch(`https://discover.search.hereapi.com/v1/discover?in=circle:`+ coordinates[0] + `,` + coordinates[1] + `;r=2000000&q=museums&apiKey=XtQVI2v2Gva5boMgpLNShDE55F1dCyxN_vK_PyYhtWk`)
+        // const resHistoricalMonuments = await fetch(`https://discover.search.hereapi.com/v1/discover?in=circle:` + coordinates[0] + `,` + coordinates[1] + `;r=200000&q=hospital&apiKey=` + process.env.LOCATION_API)
+        const resTouristAttractions = await fetch(`https://discover.search.hereapi.com/v1/discover?in=circle:` + coordinates[0] + `,` + coordinates[1] + `;r=200000&q=city+hall&apiKey=` + process.env.LOCATION_API)
+        const resLandmarkAttractions = await fetch(`https://discover.search.hereapi.com/v1/discover?in=circle:` + coordinates[0] + `,` + coordinates[1] + `;r=2000000&q=civic-community+center&apiKey=` + process.env.LOCATION_API)
+        const resReligiousPlaces = await fetch(`https://discover.search.hereapi.com/v1/discover?in=circle:` + coordinates[0] + `,` + coordinates[1] + `;r=2000000&q=school&apiKey=` + process.env.LOCATION_API)
+        // const resMuseums = await fetch(`https://discover.search.hereapi.com/v1/discover?in=circle:`+ coordinates[0] + `,` + coordinates[1] + `;r=2000000&q=museums&apiKey=` + process.env.LOCATION_API)
         // const dataHistoricalMonuments = await resHistoricalMonuments.json();
         const dataTouristAttractions = await resTouristAttractions.json();
         const dataLandmarkAttractions = await resLandmarkAttractions.json();
@@ -103,12 +103,12 @@ const Map = ({ coordinates, layer, mode }) => {
                 className="w-[100vw] h-[100vh]"
             >
                 {layer === 'HERE' && mode === 'light' && (<TileLayer
-                    url={"https://2.base.maps.ls.hereapi.com/maptile/2.1/maptile/newest/normal.day/{z}/{x}/{y}/512/png8?apiKey=dA79pI6GZbkml0izXgw5wOwGCVcMn_FK0cC50LGG4sc&ppi=320"}
+                    url={"https://2.base.maps.ls.hereapi.com/maptile/2.1/maptile/newest/normal.day/{z}/{x}/{y}/512/png8?apiKey=" + process.env.MAP_API + "&ppi=320"}
                     // attribution="&copy; <a>HERE Maps</a> contributors" 
                     className=" grayscale"
                 />)}
                 {layer === 'HERE' && mode === 'dark' && (<TileLayer
-                    url={"https://2.base.maps.ls.hereapi.com/maptile/2.1/maptile/newest/reduced.night/{z}/{x}/{y}/512/png8?apiKey=dA79pI6GZbkml0izXgw5wOwGCVcMn_FK0cC50LGG4sc&ppi=320"}
+                    url={"https://2.base.maps.ls.hereapi.com/maptile/2.1/maptile/newest/reduced.night/{z}/{x}/{y}/512/png8?apiKey=" + process.env.MAP_API + "&ppi=320"}
                     // attribution="&copy; <a>HERE Maps</a> contributors" 
                     className=" grayscale contrast-200"
                 />)}
@@ -198,15 +198,15 @@ const Modal = ({ markerData, state, stateFunction, mode }) => {
         const lat = markerData.position.lat;
         const lng = markerData.position.lng;
 
-        const resHospitals = await fetch(`https://discover.search.hereapi.com/v1/discover?in=circle:` + lat + `,` + lng + `;r=2000&q=hospital&apiKey=kGazDsQs8YlydHOPeHk7RSPIWhIQ1CIyscHpeqU8LQ4`)
+        const resHospitals = await fetch(`https://discover.search.hereapi.com/v1/discover?in=circle:` + lat + `,` + lng + `;r=2000&q=hospital&apiKey=` + process.env.LOCATION_API)
         const dataHospitals = await resHospitals.json();
-        const resPoliceStations = await fetch(`https://discover.search.hereapi.com/v1/discover?in=circle:` + lat + `,` + lng + `;r=2000&q=police+station&apiKey=kGazDsQs8YlydHOPeHk7RSPIWhIQ1CIyscHpeqU8LQ4`)
+        const resPoliceStations = await fetch(`https://discover.search.hereapi.com/v1/discover?in=circle:` + lat + `,` + lng + `;r=2000&q=police+station&apiKey=` + process.env.LOCATION_API)
         const dataPoliceStations = await resPoliceStations.json();
-        const resFireStations = await fetch(`https://discover.search.hereapi.com/v1/discover?in=circle:` + lat + `,` + lng + `;r=5000&q=fire+department&apiKey=kGazDsQs8YlydHOPeHk7RSPIWhIQ1CIyscHpeqU8LQ4`)
+        const resFireStations = await fetch(`https://discover.search.hereapi.com/v1/discover?in=circle:` + lat + `,` + lng + `;r=5000&q=fire+department&apiKey=` + process.env.LOCATION_API)
         const dataFireStations = await resFireStations.json();
-        const resIndustrial = await fetch(`https://discover.search.hereapi.com/v1/discover?in=circle:` + lat + `,` + lng + `;r=5000&q=industrial+zone&apiKey=kGazDsQs8YlydHOPeHk7RSPIWhIQ1CIyscHpeqU8LQ4`)
+        const resIndustrial = await fetch(`https://discover.search.hereapi.com/v1/discover?in=circle:` + lat + `,` + lng + `;r=5000&q=industrial+zone&apiKey=` + process.env.LOCATION_API)
         const dataIndustrial = await resIndustrial.json();
-        const resCargo = await fetch(`https://discover.search.hereapi.com/v1/discover?in=circle:` + lat + `,` + lng + `;r=5000&q=cargo+center&apiKey=kGazDsQs8YlydHOPeHk7RSPIWhIQ1CIyscHpeqU8LQ4`)
+        const resCargo = await fetch(`https://discover.search.hereapi.com/v1/discover?in=circle:` + lat + `,` + lng + `;r=5000&q=cargo+center&apiKey=` + process.env.LOCATION_API)
         const dataCargo = await resCargo.json();
 
         let hosp_len = dataHospitals.items.length;
@@ -467,15 +467,15 @@ const UpdateModal = ({ markerData, state, stateFunction, mode }) => {
         const lat = markerData.lat;
         const lng = markerData.lng;
 
-        const resHospitals = await fetch(`https://discover.search.hereapi.com/v1/discover?in=circle:` + lat + `,` + lng + `;r=2000&q=hospital&apiKey=kGazDsQs8YlydHOPeHk7RSPIWhIQ1CIyscHpeqU8LQ4`)
+        const resHospitals = await fetch(`https://discover.search.hereapi.com/v1/discover?in=circle:` + lat + `,` + lng + `;r=2000&q=hospital&apiKey=` + process.env.LOCATION_API)
         const dataHospitals = await resHospitals.json();
-        const resPoliceStations = await fetch(`https://discover.search.hereapi.com/v1/discover?in=circle:` + lat + `,` + lng + `;r=2000&q=police+station&apiKey=kGazDsQs8YlydHOPeHk7RSPIWhIQ1CIyscHpeqU8LQ4`)
+        const resPoliceStations = await fetch(`https://discover.search.hereapi.com/v1/discover?in=circle:` + lat + `,` + lng + `;r=2000&q=police+station&apiKey=` + process.env.LOCATION_API)
         const dataPoliceStations = await resPoliceStations.json();
-        const resFireStations = await fetch(`https://discover.search.hereapi.com/v1/discover?in=circle:` + lat + `,` + lng + `;r=5000&q=fire+department&apiKey=kGazDsQs8YlydHOPeHk7RSPIWhIQ1CIyscHpeqU8LQ4`)
+        const resFireStations = await fetch(`https://discover.search.hereapi.com/v1/discover?in=circle:` + lat + `,` + lng + `;r=5000&q=fire+department&apiKey=` + process.env.LOCATION_API)
         const dataFireStations = await resFireStations.json();
-        const resIndustrial = await fetch(`https://discover.search.hereapi.com/v1/discover?in=circle:` + lat + `,` + lng + `;r=5000&q=industrial+zone&apiKey=kGazDsQs8YlydHOPeHk7RSPIWhIQ1CIyscHpeqU8LQ4`)
+        const resIndustrial = await fetch(`https://discover.search.hereapi.com/v1/discover?in=circle:` + lat + `,` + lng + `;r=5000&q=industrial+zone&apiKey=` + process.env.LOCATION_API)
         const dataIndustrial = await resIndustrial.json();
-        const resCargo = await fetch(`https://discover.search.hereapi.com/v1/discover?in=circle:` + lat + `,` + lng + `;r=5000&q=cargo+center&apiKey=kGazDsQs8YlydHOPeHk7RSPIWhIQ1CIyscHpeqU8LQ4`)
+        const resCargo = await fetch(`https://discover.search.hereapi.com/v1/discover?in=circle:` + lat + `,` + lng + `;r=5000&q=cargo+center&apiKey=` + process.env.LOCATION_API)
         const dataCargo = await resCargo.json();
 
         let hosp_len = dataHospitals.items.length;

@@ -140,7 +140,7 @@ const Map = ({ coordinates, boothDetail, layer, mode }) => {
     useEffect(() => {
         function getPolyline() 
         {
-            Axios.get(`https://router.hereapi.com/v8/routes?transportMode=car&origin=${coordinates[0]},${coordinates[1]}&destination=${boothDetail.lat},${boothDetail.lng}&return=polyline&apikey=SOV8D2I84TlonDGDDlSlKHuGbWNTRyrvXAwmUZDkXMc`)
+            Axios.get(`https://router.hereapi.com/v8/routes?transportMode=car&origin=${coordinates[0]},${coordinates[1]}&destination=${boothDetail.lat},${boothDetail.lng}&return=polyline&apikey=${process.env.LOCATION_API}`)
                 .then(response => {setRouteData((response.data)); setPolyExists(true)})
                 .catch(error => console.log(error));
         }
@@ -166,11 +166,11 @@ const Map = ({ coordinates, boothDetail, layer, mode }) => {
     useEffect(() => {
         const getMarkers = (async () => {
             // console.log("inside getSuggestions");
-            // const resHistoricalMonuments = await fetch(`https://discover.search.hereapi.com/v1/discover?in=circle:`+ coordinates[0] + `,` + coordinates[1] + `;r=200000&q=hospital&apiKey=v3oh-ib_9QUwuc4GFdDzm8I21nq41fVaTyjro6eXQE0`)
-            // const resTouristAttractions = await fetch(`https://discover.search.hereapi.com/v1/discover?in=circle:`+ coordinates[0] + `,` + coordinates[1] + `;r=200000&q=city+hall&apiKey=v3oh-ib_9QUwuc4GFdDzm8I21nq41fVaTyjro6eXQE0`)
+            // const resHistoricalMonuments = await fetch(`https://discover.search.hereapi.com/v1/discover?in=circle:`+ coordinates[0] + `,` + coordinates[1] + `;r=200000&q=hospital&apiKey=` + process.env.LOCATION_API)
+            // const resTouristAttractions = await fetch(`https://discover.search.hereapi.com/v1/discover?in=circle:`+ coordinates[0] + `,` + coordinates[1] + `;r=200000&q=city+hall&apiKey=` + process.env.LOCATION_API)
             // const resLandmarkAttractions = await fetch(`https://discover.search.hereapi.com/v1/discover?in=circle:`+ coordinates[0] + `,` + coordinates[1] + `;r=2000000&q=civic-community+center&apiKey=`+process.env.LOCATION_API)
-            // const resReligiousPlaces = await fetch(`https://discover.search.hereapi.com/v1/discover?in=circle:`+ coordinates[0] + `,` + coordinates[1] + `;r=2000000&q=school&apiKey=v3oh-ib_9QUwuc4GFdDzm8I21nq41fVaTyjro6eXQE0`)
-            // const resMuseums = await fetch(`https://discover.search.hereapi.com/v1/discover?in=circle:`+ coordinates[0] + `,` + coordinates[1] + `;r=2000000&q=museums&apiKey=v3oh-ib_9QUwuc4GFdDzm8I21nq41fVaTyjro6eXQE0`)
+            // const resReligiousPlaces = await fetch(`https://discover.search.hereapi.com/v1/discover?in=circle:`+ coordinates[0] + `,` + coordinates[1] + `;r=2000000&q=school&apiKey=` + process.env.LOCATION_API)
+            // const resMuseums = await fetch(`https://discover.search.hereapi.com/v1/discover?in=circle:`+ coordinates[0] + `,` + coordinates[1] + `;r=2000000&q=museums&apiKey=` + process.env.LOCATION_API)
             // const dataHistoricalMonuments = await resHistoricalMonuments.json();
             // const dataTouristAttractions = await resTouristAttractions.json();
             // const dataLandmarkAttractions = await resLandmarkAttractions.json();
