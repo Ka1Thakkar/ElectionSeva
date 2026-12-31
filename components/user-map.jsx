@@ -4,13 +4,11 @@ import { MapContainer, TileLayer, Marker, Popup, useMapEvents, useMap, Polyline 
 import markerIcon from '@/public/marker.svg'
 import L from 'leaflet';
 import { CircleX } from "lucide-react";
-import { DM_Serif_Display, DM_Sans, Roboto_Condensed, Roboto } from "next/font/google";
+import { contentFont, headingFont } from "@/app/fonts";
 import { cn } from "@/lib/utils";
 import { AnimatePresence, motion } from "framer-motion";
 import Axios from "axios";
 
-const headingFont = Roboto_Condensed({ subsets: ['latin'], weight: 'variable' });
-const contentFont = Roboto({ subsets: ['latin'], weight: ['400', '500', '700'] });
 
 const myIcon = L.divIcon({
     html: `<img src=${markerIcon.src} alt="marker" />`,

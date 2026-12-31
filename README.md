@@ -25,7 +25,7 @@ This is a prototype, not something to run an election on:
 
 ## Built with
 
-Next.js 14, React 18, Tailwind CSS, Leaflet, Express, MySQL, and the HERE discover, geocoding and routing APIs.
+Next.js 15, React 18, Tailwind CSS, Leaflet, Express, MySQL, and the HERE discover, geocoding and routing APIs.
 
 ## Run it locally
 

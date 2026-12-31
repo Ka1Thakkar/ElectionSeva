@@ -2,7 +2,7 @@
 import { Input } from "@/components/ui/input";
 import { Layers, Search } from "lucide-react";
 import { useEffect, useLayoutEffect, useState, } from "react";
-import { DM_Sans, Roboto, Roboto_Condensed } from "next/font/google";
+import { contentFont, headingFont } from "@/app/fonts";
 import dynamic from "next/dynamic";
 import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuLabel, DropdownMenuSeparator, DropdownMenuTrigger } from "@/components/ui/dropdown-menu";
 import { cn } from "@/lib/utils";
@@ -11,8 +11,6 @@ import { cn } from "@/lib/utils";
 
 const Map = dynamic(() => import('@/components/map'), { ssr: false });
 
-const headingFont = Roboto_Condensed({ subsets: ['latin'], weight: 'variable' });
-const contentFont = Roboto({ subsets: ['latin'], weight: ['400','500','700'] });
 
 export default function Home() {
   const [coordinates, setCoordinates] = useState([])

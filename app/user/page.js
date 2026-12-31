@@ -1,8 +1,8 @@
 'use client'
 import { Input } from "@/components/ui/input";
 import { Layers, Search, Menu, QrCode } from "lucide-react";
-import { useEffect, useLayoutEffect, useState } from "react";
-import { DM_Sans, Roboto, Roboto_Condensed } from "next/font/google";
+import { Suspense, useEffect, useLayoutEffect, useState } from "react";
+import { contentFont, headingFont } from "@/app/fonts";
 import dynamic from "next/dynamic";
 import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuLabel, DropdownMenuSeparator, DropdownMenuTrigger } from "@/components/ui/dropdown-menu";
 import { cn } from "@/lib/utils";
@@ -15,10 +15,8 @@ import { useSearchParams } from "next/navigation";
 
 const Map = dynamic(() => import('@/components/user-map'), { ssr: false });
 
-const headingFont = Roboto_Condensed({ subsets: ['latin'], weight: 'variable' });
-const contentFont = Roboto({ subsets: ['latin'], weight: ['400', '500', '700'] });
 
-export default function Home() {
+function VoterPage() {
   const [coordinates, setCoordinates] = useState([])
   const [fetched, setFetched] = useState(false)
   const [Data, setData] = useState([])
@@ -215,5 +213,14 @@ export default function Home() {
       </div>)}
       <Map coordinates={coordinates} layer={layerType} mode={layerMode} boothDetail={boothDetail} />
     </main>
+  );
+}
+
+// useSearchParams needs a Suspense boundary for the page to be prerendered.
+export default function Page() {
+  return (
+    <Suspense>
+      <VoterPage />
+    </Suspense>
   );
 }
